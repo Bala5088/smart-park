@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ParkEasy — Find & Book Parking</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+</head>
+<body>
+
+<!-- ===================== AUTH SCREEN ===================== -->
+<div id="auth-screen" class="screen">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-icon">🅿️</span>
+      <h1>ParkEasy</h1>
+    </div>
+
+    <!-- Login / Register tab switch -->
+    <div class="tab-switch">
+      <button class="tab-btn active" data-tab="login">Login</button>
+      <button class="tab-btn" data-tab="register">Register</button>
+    </div>
+
+    <!-- Role segmented toggle -->
+    <div class="role-toggle">
+      <button class="role-btn active" data-role="driver">🚘 Driver</button>
+      <button class="role-btn" data-role="owner">🏠 Space Owner</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="login-form" class="auth-form active">
+      <label>Email
+        <input type="email" name="email" required placeholder="you@example.com" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required placeholder="••••••••" />
+      </label>
+      <p class="form-error" id="login-error"></p>
+      <button type="submit" class="submit-btn">Log In</button>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="register-form" class="auth-form">
+      <label>Full Name
+        <input type="text" name="name" required placeholder="Jane Doe" />
+      </label>
+      <label>Email
+        <input type="email" name="email" required placeholder="you@example.com" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required placeholder="••••••••" />
+      </label>
+
+      <!-- Owner-only fields -->
+      <div id="owner-fields" class="conditional-fields hidden">
+        <label>Space Address
+          <input type="text" name="address" placeholder="12 Anna Salai, Chennai" />
+        </label>
+        <label>Number of Slots
+          <input type="number" name="slotCount" min="1" placeholder="e.g. 4" />
+        </label>
+      </div>
+
+      <p class="form-error" id="register-error"></p>
+      <button type="submit" class="submit-btn">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== SUCCESS / CONFIRMATION ===================== -->
+<div id="success-screen" class="screen hidden">
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <h2 id="success-title">Welcome!</h2>
+    <p id="success-message"></p>
+    <button id="continue-btn" class="submit-btn">Continue</button>
+  </div>
+</div>
+
+<!-- ===================== DRIVER DASHBOARD + NAVIGATION ===================== -->
+<div id="dashboard-screen" class="screen hidden">
+  <header class="dash-header">
+    <div class="brand"><span class="brand-icon">🅿️</span><h1>ParkEasy</h1></div>
+    <div class="dash-user">
+      <span id="dash-username"></span>
+      <button id="logout-btn" class="ghost-btn">Log out</button>
+    </div>
+  </header>
+
+  <div class="dash-body">
+    <aside class="slot-list">
+      <h3>Available Slots</h3>
+      <div id="slot-list-container"></div>
+    </aside>
+
+    <main class="map-wrap">
+      <div id="map"></div>
+      <p class="map-hint">Select a slot on the left, then click "Navigate" to draw a route from your current location.</p>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
